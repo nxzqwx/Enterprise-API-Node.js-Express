@@ -1,0 +1,1608 @@
+{
+	"info": {
+		"_postman_id": "2cdeddfc-9f80-4c17-9702-6c240efd67bf",
+		"name": "gredicak-antonio-p3",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49223070",
+		"_collection_link": "https://www.postman.com/axg8935-8210095/workspace/exit-ticket/collection/49223070-2cdeddfc-9f80-4c17-9702-6c240efd67bf?action=share&source=collection_link&creator=49223070"
+	},
+	"item": [
+		{
+			"name": "Company",
+			"item": [
+				{
+					"name": "Delete Company",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Successful delete\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"success\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/company?company={{studentID}}",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"company"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Departments",
+			"item": [
+				{
+					"name": "Departments - ALL",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"All departments successfully returned\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"dept_id\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_path}}/departments?company={{studentID}}",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"departments"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response included 'Error'. Could not get department with dept_id 0\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/department?company={{studentID}}&dept_id=35",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "dept_id",
+									"value": "35"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Successful Initial Insert\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"dept_id\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "dept_name",
+									"value": "Sewing",
+									"type": "text"
+								},
+								{
+									"key": "dept_no",
+									"value": "{{studentID}}-{{$timestamp}}",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "Šibenik",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department - ERROR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Bad department was not inserted, dept_no already exists.\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "dept_name",
+									"value": "mystery",
+									"type": "text"
+								},
+								{
+									"key": "dept_no",
+									"value": "{{studentID}}-bdfT",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "RIT",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has updated department names\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"NEW NAME\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"dept_id\": {{good_insert_dept_id}},\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_name\":\"Cooking\",\r\n    \"dept_no\": \"{{studentID}}-{{$timestamp}}\",\r\n    \"location\": \"Millie\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department - ERROR 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Response contained 'error'. Could not update non-existent department \", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"company\": \"{{studentID}}\",\r\n    \"dept_id\":0,\r\n    \"dept_name\":\"NEW NAME\",\r\n    \"dept_no\": \"{{studentID}}-bdfnew\",\r\n    \"location\": \"Maine\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department - ERROR 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contained 'error'. Could not update department with empty dept_name\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"company\": \"{{studentID}}\",\r\n  \"dept_id\": 67,\r\n  \"dept_name\": \"\",\r\n  \"dept_no\": \"{{studentID}}-x\",\r\n  \"location\": \"Some Location\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/department",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Successful Delete\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"success\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/department?company={{studentID}}&dept_id=67",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "dept_id",
+									"value": "67"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Department - ERROR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// pm.test(\"Status code is 200\", function () {\r",
+									"//     pm.response.to.have.status(200);\r",
+									"// });\r",
+									"pm.test(\"Response Includes 'error'. Could Not Delete Non-Existent Department\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/department?company={{studentID}}&dept_id=0",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"department"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "dept_id",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employees",
+			"item": [
+				{
+					"name": "Employees - ALL",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"All employees successfully returned\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"emp_id\");\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/employees?company={{studentID}}",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employees"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Successful Retrieval of Employee\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"emp_id\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/employee?company={{studentID}}&emp_id=30",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "emp_id",
+									"value": "30"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Successful Insert\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"emp_id\");\r",
+									"});\r",
+									"var json = JSON.parse(responseBody);\r",
+									"console.log(json)\r",
+									"pm.collectionVariables.set(\"good_insert_emp_id\", json.emp_id || json.success.emp_id || 0);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "emp_name",
+									"value": "Marko Markovic",
+									"type": "text"
+								},
+								{
+									"key": "emp_no",
+									"value": "{{studentID}}-{{$timestamp}}",
+									"type": "text"
+								},
+								{
+									"key": "hire_date",
+									"value": "{{lastMonday}}",
+									"type": "text"
+								},
+								{
+									"key": "job",
+									"value": "wmc",
+									"type": "text"
+								},
+								{
+									"key": "salary",
+									"value": "5000.0",
+									"type": "text"
+								},
+								{
+									"key": "dept_id",
+									"value": "36",
+									"type": "text"
+								},
+								{
+									"key": "mng_id",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/employee",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee ERROR 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for non-existent dept_id\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "emp_name",
+									"value": "Test Employee",
+									"type": "text"
+								},
+								{
+									"key": "emp_no",
+									"value": "{{studentID}}-test1",
+									"type": "text"
+								},
+								{
+									"key": "hire_date",
+									"value": "{{lastMonday}}",
+									"type": "text"
+								},
+								{
+									"key": "job",
+									"value": "Developer",
+									"type": "text"
+								},
+								{
+									"key": "salary",
+									"value": "50000",
+									"type": "text"
+								},
+								{
+									"key": "dept_id",
+									"value": "9999",
+									"type": "text"
+								},
+								{
+									"key": "mng_id",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/employee",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee ERROR 2",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "emp_name",
+									"value": "Test Employee",
+									"type": "text"
+								},
+								{
+									"key": "emp_no",
+									"value": "{{studentID}}-test2",
+									"type": "text"
+								},
+								{
+									"key": "hire_date",
+									"value": "{{lastMonday}}",
+									"type": "text"
+								},
+								{
+									"key": "job",
+									"value": "Developer",
+									"type": "text"
+								},
+								{
+									"key": "salary",
+									"value": "50000",
+									"type": "text"
+								},
+								{
+									"key": "dept_id",
+									"value": "{{good_insert_dept_id}}",
+									"type": "text"
+								},
+								{
+									"key": "mng_id",
+									"value": "9999",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/employee",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee ERROR 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for hire_date on weekend\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "company",
+									"value": "{{studentID}}",
+									"type": "text"
+								},
+								{
+									"key": "emp_name",
+									"value": "Test Employee",
+									"type": "text"
+								},
+								{
+									"key": "emp_no",
+									"value": "{{studentID}}-test4",
+									"type": "text"
+								},
+								{
+									"key": "hire_date",
+									"value": "{{lastSunday}}",
+									"type": "text"
+								},
+								{
+									"key": "job",
+									"value": "Developer",
+									"type": "text"
+								},
+								{
+									"key": "salary",
+									"value": "50000",
+									"type": "text"
+								},
+								{
+									"key": "dept_id",
+									"value": "{{good_insert_dept_id}}",
+									"type": "text"
+								},
+								{
+									"key": "mng_id",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/employee",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has updated employee information\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"bdftest\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"company\": \"{{studentID}}\",\r\n    \"emp_id\":30,\r\n    \"emp_name\":\"Antonio Gredicak\",\r\n    \"emp_no\": \"{{studentID}}-{{$timestamp}}\",\r\n    \"hire_date\": \"{{lastMonday}}\",\r\n    \"job\": \"new job\",\r\n    \"salary\": 60000.0,\r\n    \"dept_id\": {{good_insert_dept_id}},\r\n    \"mng_id\": {{good_insert_manager_id}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/employee",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee ERROR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for non-existent emp_id\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"company\": \"{{studentID}}\",\r\n  \"emp_id\": 9999,\r\n  \"emp_name\": \"Test Employee\",\r\n  \"emp_no\": \"{{studentID}}-test5\",\r\n  \"hire_date\": \"{{lastMonday}}\",\r\n  \"job\": \"Developer\",\r\n  \"salary\": 50000,\r\n  \"dept_id\": {{good_insert_dept_id}},\r\n  \"mng_id\": 0\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/employee",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Successful Delete\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"success\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/employee?company={{studentID}}&emp_id={{good_insert_emp_id}}",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "emp_id",
+									"value": "{{good_insert_emp_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee ERROR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for non-existent emp_id\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/employee?company={{studentID}}&emp_id=555",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"employee"
+							],
+							"query": [
+								{
+									"key": "company",
+									"value": "{{studentID}}"
+								},
+								{
+									"key": "emp_id",
+									"value": "555"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Timecards",
+			"item": [
+				{
+					"name": "Timecards - ALL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/timecards?emp_id=20",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecards"
+							],
+							"query": [
+								{
+									"key": "emp_id",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/timecard?timecard_id=2",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							],
+							"query": [
+								{
+									"key": "timecard_id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "start_time",
+									"value": "2025-11-10 08:00:00",
+									"type": "text"
+								},
+								{
+									"key": "end_time",
+									"value": "2025-11-10 17:00:00",
+									"type": "text"
+								},
+								{
+									"key": "emp_id",
+									"value": " {{good_insert_emp_id}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard ERROR 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for non-existent emp_id in timecard\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "start_time",
+									"value": "2025-11-10 08:00:00",
+									"type": "text"
+								},
+								{
+									"key": "end_time",
+									"value": "2025-11-10 17:00:00",
+									"type": "text"
+								},
+								{
+									"key": "emp_id",
+									"value": "9999",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard ERROR 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for weekend start_time in timecard\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "start_time",
+									"value": "2025-11-09 08:00:00",
+									"type": "text"
+								},
+								{
+									"key": "end_time",
+									"value": "2025-11-09 17:00:00",
+									"type": "text"
+								},
+								{
+									"key": "emp_id",
+									"value": " {{good_insert_emp_id}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard ERROR 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for start_time outside business hours\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "start_time",
+									"value": "2025-11-11 05:00:00",
+									"type": "text"
+								},
+								{
+									"key": "end_time",
+									"value": "2025-11-11 12:00:00",
+									"type": "text"
+								},
+								{
+									"key": "emp_id",
+									"value": " {{good_insert_emp_id}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard ERROR 4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for invalid timecard duration\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "start_time",
+									"value": "2025-11-11 08:00:00",
+									"type": "text"
+								},
+								{
+									"key": "end_time",
+									"value": "2025-11-11 08:30:00",
+									"type": "text"
+								},
+								{
+									"key": "emp_id",
+									"value": " {{good_insert_emp_id}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard ERROR 5",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for duplicate timecard date\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "start_time",
+									"value": "2025-11-10 08:00:00",
+									"type": "text"
+								},
+								{
+									"key": "end_time",
+									"value": "2025-11-10 17:00:00",
+									"type": "text"
+								},
+								{
+									"key": "emp_id",
+									"value": " {{good_insert_emp_id}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"timecard_id\": 1,\r\n    \"start_time\": \"2025-11-11 08:00:00\",\r\n    \"end_time\": \"2025-11-11 17:00:00\",\r\n    \"emp_id\": 32\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard ERROR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response contains error for non-existent timecard_id\", function () {\r",
+									"    pm.expect(pm.response.text().toLowerCase()).to.include(\"error\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"timecard_id\": 9999,\r\n \"start_time\": \"2025-11-11 08:00:00\",\r\n \"end_time\": \"2025-11-11 17:00:00\",\r\n \"emp_id\": {{good_insert_emp_id}}\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_path}}/timecard",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Timecard",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_path}}/timecard?timecard_id=3",
+							"host": [
+								"{{base_path}}"
+							],
+							"path": [
+								"timecard"
+							],
+							"query": [
+								{
+									"key": "timecard_id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					"console.log(pm.collectionVariables)",
+					"",
+					"",
+					"function formatDate(date) {",
+					"    var d = new Date(date),",
+					"        month = '' + (d.getMonth() + 1),",
+					"        day = '' + d.getDate(),",
+					"        year = d.getFullYear();",
+					"",
+					"    if (month.length < 2) ",
+					"        month = '0' + month;",
+					"    if (day.length < 2) ",
+					"        day = '0' + day;",
+					"",
+					"    return [year, month, day].join('-');",
+					"}",
+					"",
+					"var now = new Date();",
+					"var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());",
+					"var lastSunday = new Date(today.setDate(today.getDate()-today.getDay()));",
+					"pm.collectionVariables.set(\"lastSunday\",formatDate(lastSunday))",
+					" ",
+					"var prevMonday = new Date();",
+					"prevMonday.setDate(prevMonday.getDate() - (prevMonday.getDay() + 6) % 7);",
+					"pm.collectionVariables.set(\"lastMonday\", formatDate(prevMonday)); "
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_path",
+			"value": "localhost:3000/gredicak-antonio-p3/api"
+		},
+		{
+			"key": "studentID",
+			"value": "axg8935"
+		},
+		{
+			"key": "good_insert_dept_id",
+			"value": "1"
+		},
+		{
+			"key": "good_delete_dept_id",
+			"value": "15"
+		},
+		{
+			"key": "lastSunday",
+			"value": ""
+		},
+		{
+			"key": "lastMonday",
+			"value": ""
+		},
+		{
+			"key": "good_insert_emp_id",
+			"value": "2"
+		},
+		{
+			"key": "dateStr",
+			"value": "2021-11-08 08:00:00"
+		},
+		{
+			"key": "dateStr2",
+			"value": "2021-11-08 17:00:00"
+		},
+		{
+			"key": "good_insert_manager_id",
+			"value": "36"
+		},
+		{
+			"key": "good_delete_emp_id",
+			"value": "40"
+		},
+		{
+			"key": "good_delete_timecard_id",
+			"value": "46"
+		}
+	]
+}

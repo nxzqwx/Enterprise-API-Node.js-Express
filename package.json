@@ -1,0 +1,16 @@
+{
+  "name": "gredicak-antonio-p3",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Antonio Gredicak Ivicek",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "companydata": "file:companydata",
+    "express": "^5.1.0"
+  }
+}
